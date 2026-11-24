@@ -616,3 +616,140 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .contact-partnership .card-body { padding: 24px; }
 .contact-partner-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(34,153,232,.1); }
 .contact-partner-icon svg { width: 23px; height: 23px; }
+
+/* ========================================================
+   Begzod Mavlonov Profile & Portfolio Custom Animations
+   ======================================================== */
+.profile-page {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.profile-avatar-glow {
+  position: relative;
+  border-radius: 9999px;
+  padding: 4px;
+  background: linear-gradient(135deg, #2299e8, #60a5fa, #38bdf8, #818cf8);
+  background-size: 300% 300%;
+  animation: profile-gradient-spin 6s ease infinite;
+  box-shadow: 0 0 35px rgba(34, 153, 232, 0.35);
+}
+
+@keyframes profile-gradient-spin {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.profile-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.profile-avatar-container:hover .profile-avatar-img {
+  transform: scale(1.05);
+}
+
+.pulse-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(34, 153, 232, 0.12);
+  border: 1px solid rgba(34, 153, 232, 0.3);
+  color: #38bdf8;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+  position: relative;
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background-color: #10b981;
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  opacity: 0.75;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  50% { transform: scale(1.8); opacity: 0; }
+  100% { transform: scale(0.9); opacity: 0; }
+}
+
+.profile-card-glow {
+  position: relative;
+  background: rgba(16, 25, 37, 0.75);
+  border: 1px solid rgba(155, 170, 189, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="light"] .profile-card-glow {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+}
+
+.profile-card-glow:hover {
+  border-color: rgba(34, 153, 232, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -4px rgba(34, 153, 232, 0.15);
+}
+
+[data-theme="light"] .profile-card-glow:hover {
+  box-shadow: 0 12px 30px -4px rgba(2, 132, 199, 0.12);
+}
+
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: rgba(34, 153, 232, 0.08);
+  border: 1px solid rgba(34, 153, 232, 0.2);
+  color: var(--color-base-content);
+  transition: all 0.2s ease;
+}
+
+.tech-chip:hover {
+  background: rgba(34, 153, 232, 0.2);
+  border-color: rgba(34, 153, 232, 0.45);
+  transform: translateY(-1px);
+}
+
+.timeline-dot {
+  position: relative;
+}
+
+.timeline-dot::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: -25px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2299e8;
+  box-shadow: 0 0 10px rgba(34, 153, 232, 0.6);
+}
+
