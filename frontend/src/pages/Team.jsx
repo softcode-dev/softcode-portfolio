@@ -2,8 +2,10 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { PageIntro, Reveal } from '../components/UI'
 import { useLanguage } from '../i18n/LanguageContext'
+import { abdurahim } from '../data/abdurahim'
 
 const members = [
+  abdurahim,
   {
     id: 'begzod',
     name: 'Begzod Mavlonov',

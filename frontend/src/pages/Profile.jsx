@@ -30,6 +30,8 @@ import {
 } from 'lucide-react'
 import { Reveal } from '../components/UI'
 import { useLanguage } from '../i18n/LanguageContext'
+import AbdurahimResume from '../components/AbdurahimResume'
+import { abdurahim } from '../data/abdurahim'
 
 // Custom GitHub SVG icon
 function GithubIcon({ size = 18, className = '' }) {
@@ -52,6 +54,7 @@ function GithubIcon({ size = 18, className = '' }) {
 }
 
 const membersData = {
+  [abdurahim.id]: abdurahim,
   begzod: {
     isDetailedResume: true,
     name: 'BEGZOD MAVLONOV',
@@ -972,7 +975,9 @@ function Profile() {
           </Link>
         </div>
 
-        {member.isDetailedResume ? (
+        {member === abdurahim ? (
+          <AbdurahimResume />
+        ) : member.isDetailedResume ? (
           <BegzodResume data={member} lang={lang} t={t} />
         ) : (
           <StandardProfile member={member} lang={lang} t={t} />

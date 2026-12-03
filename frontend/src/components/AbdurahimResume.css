@@ -1,0 +1,15 @@
+﻿/* Abdurahim only: use the existing resume design without changing other profiles. */
+.abdurahim-resume { overflow-wrap: anywhere; }
+.abdurahim-resume > *, .abdurahim-resume section, .abdurahim-resume article { min-width: 0; }
+.abdurahim-resume .ar-photo { object-position: 50% 34%; }
+.abdurahim-resume .ar-initials { display: grid; place-items: center; height: 100%; border-radius: 50%; background: var(--color-base-200); color: var(--color-primary); font-size: 3rem; font-weight: 700; }
+.abdurahim-resume .ar-anchor { scroll-margin-top: 110px; }
+.abdurahim-resume .tech-chip { white-space: normal; overflow-wrap: anywhere; }
+.abdurahim-resume a, .abdurahim-resume button { min-height: 44px; }
+.abdurahim-resume .ar-contact:hover { transform: translateY(-2px); }
+[data-theme="light"] .abdurahim-resume { --color-primary: #0369a1; }
+@media (prefers-reduced-motion: reduce) {
+  .abdurahim-resume *, .abdurahim-resume *::before, .abdurahim-resume *::after { animation: none !important; transition: none !important; }
+  .abdurahim-resume .profile-card-glow:hover, .abdurahim-resume .profile-avatar-container:hover .profile-avatar-img, .abdurahim-resume .tech-chip:hover, .abdurahim-resume .ar-contact:hover { transform: none; }
+  html:has(.abdurahim-resume) { scroll-behavior: auto; }
+}

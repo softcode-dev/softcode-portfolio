@@ -1,5 +1,8 @@
+import { abdurahimTranslations } from './abdurahim'
+
 export const translations = {
   uz: {
+    abdurahim: abdurahimTranslations.uz,
     pageTitles: {
       '/': 'SoftCode_dev — Veb, Bot va AI yechimlar',
       '/xizmatlar': 'Xizmatlar — SoftCode_dev',
@@ -378,6 +381,7 @@ export const translations = {
   //  RUSSIAN
   // ─────────────────────────────────────────────────
   ru: {
+    abdurahim: abdurahimTranslations.ru,
     pageTitles: {
       '/': 'SoftCode_dev — Веб, Боты и AI-решения',
       '/xizmatlar': 'Услуги — SoftCode_dev',
@@ -756,6 +760,7 @@ export const translations = {
   //  ENGLISH
   // ─────────────────────────────────────────────────
   en: {
+    abdurahim: abdurahimTranslations.en,
     pageTitles: {
       '/': 'SoftCode_dev — Web, Bot & AI Solutions',
       '/xizmatlar': 'Services — SoftCode_dev',
