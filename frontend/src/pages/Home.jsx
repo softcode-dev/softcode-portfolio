@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/UI'
+import { abdurahim } from '../data/abdurahim'
 import { useLanguage } from '../i18n/LanguageContext'
 import {
   ArrowRight, Globe, Bot, BrainCircuit, Users, Zap, ShieldCheck, HeadphonesIcon,
@@ -102,8 +103,9 @@ function Home() {
             {t('home.teamSubtitle')}
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
+              abdurahim,
               { id: 'begzod', name: 'Begzod Mavlonov', role: 'Middle Python Backend Developer', avatar: '/portfolio_rasm.png', initials: 'B', techs: ['Python', 'Django', 'FastAPI', 'Docker'] },
               { id: 'sardor', name: 'Sardor', role: t('home.roleBackend'), avatar: null, initials: 'S', techs: ['Python', 'Node.js', 'PostgreSQL'] },
               { id: 'amir', name: 'Amir', role: t('home.roleFrontend'), avatar: null, initials: 'A', techs: ['React', 'JavaScript', 'Figma'] },
@@ -118,7 +120,7 @@ function Home() {
                         className="w-full h-full object-cover"
                         onError={(e) => {
                           e.target.onerror = null
-                          e.target.src = '/portfolio_rasm.jpg'
+                          if (member.id === 'begzod') e.target.src = '/portfolio_rasm.jpg'
                         }}
                       />
                     </div>
@@ -134,6 +136,9 @@ function Home() {
                       <span key={tech} className="badge badge-primary badge-outline badge-sm">{tech}</span>
                     ))}
                   </div>
+                  <Link to={`/profil/${member.id}`} className="btn btn-outline btn-primary btn-sm mt-4">
+                    {t('team.viewProfile')} <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
                 </div>
               </Reveal>
             ))}
