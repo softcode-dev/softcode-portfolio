@@ -48,7 +48,7 @@ function Home() {
               {t('home.heroCopy')}
             </p>
             <div className="hero-actions flex flex-wrap gap-4">
-              <Link to="/buyurtma" className="home-cta-primary inline-flex min-h-14 items-center gap-4 rounded-full bg-white px-8 font-semibold text-slate-950">
+              <Link to="/aloqa" className="home-cta-primary inline-flex min-h-14 items-center gap-4 rounded-full bg-white px-8 font-semibold text-slate-950">
                 {t('home.ctaStart')} <ArrowRight size={19} aria-hidden="true" />
               </Link>
               <Link to="/xizmatlar" className="home-cta-secondary inline-flex min-h-14 items-center gap-3 rounded-full border border-white/45 bg-slate-950/25 px-8 font-medium text-white backdrop-blur-sm">
@@ -105,15 +105,29 @@ function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { id: 'begzod', name: 'Begzod', role: t('home.roleLead'), initials: 'B', techs: ['React', 'TypeScript', 'Tailwind'] },
-              { id: 'sardor', name: 'Sardor', role: t('home.roleBackend'), initials: 'S', techs: ['Python', 'Node.js', 'PostgreSQL'] },
-              { id: 'amir', name: 'Amir', role: t('home.roleFrontend'), initials: 'A', techs: ['React', 'JavaScript', 'Figma'] },
+              { id: 'begzod', name: 'Begzod Mavlonov', role: 'Middle Python Backend Developer', avatar: '/portfolio_rasm.png', initials: 'B', techs: ['Python', 'Django', 'FastAPI', 'Docker'] },
+              { id: 'sardor', name: 'Sardor', role: t('home.roleBackend'), avatar: null, initials: 'S', techs: ['Python', 'Node.js', 'PostgreSQL'] },
+              { id: 'amir', name: 'Amir', role: t('home.roleFrontend'), avatar: null, initials: 'A', techs: ['React', 'JavaScript', 'Figma'] },
             ].map((member) => (
               <Reveal key={member.id} className="card card-hover">
                 <div className="card-body items-center text-center">
-                  <div className="avatar-mark mb-4 flex h-24 w-24 items-center justify-center rounded-full text-3xl font-bold">
-                    {member.initials}
-                  </div>
+                  {member.avatar ? (
+                    <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full overflow-hidden ring-2 ring-primary/40 shadow-md">
+                      <img
+                        src={member.avatar}
+                        alt={member.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          e.target.onerror = null
+                          e.target.src = '/portfolio_rasm.jpg'
+                        }}
+                      />
+                    </div>
+                  ) : (
+                    <div className="avatar-mark mb-4 flex h-24 w-24 items-center justify-center rounded-full text-3xl font-bold">
+                      {member.initials}
+                    </div>
+                  )}
                   <h3 className="card-title text-xl">{member.name}</h3>
                   <p className="text-primary font-medium">{member.role}</p>
                   <div className="flex flex-wrap justify-center gap-2 mt-3">
@@ -276,7 +290,7 @@ function Home() {
           <p className="text-base-content/70 mb-8 text-lg">
             {t('home.ctaSubtitle')}
           </p>
-          <Link to="/buyurtma" className="btn btn-primary btn-lg shadow-md">
+          <Link to="/aloqa" className="btn btn-primary btn-lg shadow-md">
             <Rocket size={22} /> {t('home.ctaButton')}
           </Link>
         </div>

@@ -1,5 +1,8 @@
+import { abdurahimTranslations } from './abdurahim'
+
 export const translations = {
   uz: {
+    abdurahim: abdurahimTranslations.uz,
     pageTitles: {
       '/': 'SoftCode_dev — Veb, Bot va AI yechimlar',
       '/xizmatlar': 'Xizmatlar — SoftCode_dev',
@@ -124,16 +127,16 @@ export const translations = {
       why2Desc: 'Qisqa muddatlarda sifatli natija beramiz',
       why3Title: 'Sifatli kod',
       why3Desc: 'Zamonaviy standartlarga mos, toza kod',
-      why4Title: '24/7 yordam',
-      why4Desc: `Loyiha topshirilgandan keyin ham qo'llab-quvvatlash`,
+      why4Title: '07:00 — 22:00 yordam',
+      why4Desc: `Loyiha topshirilgandan keyin ham qo'llab-quvvatlash (ertalab 07:00 dan 22:00 gacha)`,
 
       faqTitle: `Ko'p so'raladigan savollar`,
       faq1Q: 'Loyiha qancha vaqt davom etadi?',
-      faq1A: `Loyihaning murakkabligiga qarab, oddiy veb-sayt 1-2 haftada, murakkab loyihalar 1-2 oyda tayyor bo'ladi.`,
+      faq1A: `Loyiha davomiyligi uning murakkabligi va belgilangan vazifalarga bog‘liq. Amalga oshirish jarayoni sifatli natijaga erishish uchun bosqichma-bosqich olib boriladi.`,
       faq2Q: `To'lov qanday amalga oshiriladi?`,
       faq2A: `Oldindan 30% to'lov, qolgan qismi loyiha topshirilgandan keyin. Bosqichma-bosqich to'lov ham mumkin.`,
       faq3Q: `Loyiha topshirilgandan keyin qo'llab-quvvatlash bormi?`,
-      faq3A: `Ha, har bir loyihaga 1 oy bepul texnik qo'llab-quvvatlash beramiz. Keyin kelishilgan narxda davom ettiramiz.`,
+      faq3A: `Ha, har bir loyihaga 1 oy bepul texnik qo'llab-quvvatlash (ertalab 07:00 dan 22:00 gacha) beramiz. Keyin kelishilgan narxda davom ettiramiz.`,
       faq4Q: 'Qaysi texnologiyalardan foydalanasizlar?',
       faq4A: 'React, Next.js, Node.js, Python, PostgreSQL, MongoDB, Aiogram, OpenAI va boshqa zamonaviy texnologiyalar.',
 
@@ -193,7 +196,7 @@ export const translations = {
       s5f2: `Yangi funksiyalar qo'shish`,
       s5f3: 'Server monitoring',
       s5f4: 'Zaxira nusxa (backup)',
-      s5f5: '24/7 aloqa',
+      s5f5: `07:00 dan 22:00 gacha aloqa`,
       s5Duration: 'Kelishiladi',
       s5Price: `500 000 so'm / oy`,
 
@@ -243,35 +246,58 @@ export const translations = {
 
     contact: {
       eyebrow: 'Aloqa',
-      title: `Biz bilan bog'laning`,
-      intro: `Savollaringiz bormi? Biz bilan qulay usulda bog'laning yoki xabar yuboring`,
+      title: "Biz bilan bog'laning",
+      intro: "Savollaringiz bormi yoki yangi loyiha boshlamoqchimisiz? Biz bilan o'zingizga qulay kanalda bog'laning va bepul konsultatsiya oling.",
 
-      contactInfo: `Aloqa ma'lumotlari`,
+      contactInfo: "Aloqa kanallari",
       telegram: 'Telegram',
+      telegramDesc: "Tezkor javob olish va bepul maslahat uchun",
       phone: 'Telefon',
+      phoneDesc: "Ish vaqtida to'g'ridan-to'g'ri bog'lanish",
       email: 'Email',
+      emailDesc: "Takliflar va rasmiy xatlar uchun",
       instagram: 'Instagram',
+      instagramDesc: "Bizning loyihalarimiz va jamoa hayoti",
 
-      sendMessage: 'Xabar yuborish',
-      nameLabel: 'Ismingiz *',
-      namePlaceholder: 'Ismingizni kiriting',
-      contactLabel: 'Telefon yoki Telegram *',
-      contactPlaceholder: '+998 90 123 45 67 yoki @username',
-      messageLabel: 'Xabar *',
-      messagePlaceholder: 'Xabaringizni yozing...',
-      sendButton: 'Yuborish',
-      sending: 'Yuborilmoqda...',
-      successMessage: 'Xabaringiz yuborildi! Tez orada javob beramiz.',
-      errorMessage: `Xabarni yuborib bo'lmadi. Iltimos, keyinroq qayta urinib ko'ring.`,
-      closeAlert: 'Xabarni yopish',
+      onlineStatus: 'Hozir aloqadamiz',
+      responseTime: 'Javob vaqti: ~10-15 daqiqa',
+
+      directConnectTitle: "G'oyangiz bormi? Uni birgalikda amalga oshiramiz!",
+      directConnectSubtitle: "Biz bilan bog'laning — dasturchilarimiz loyihangizni chuqur tahlil qilib, eng optimal texnik yechim, aniq smeta va muddatlarni taqdim etishadi.",
+      openTelegram: 'Telegram orqali yozish',
+      callNow: "Qo'ng'iroq qilish",
+
+      orderCardTitle: "Tayyor loyiha topshirig'ingiz bormi?",
+      orderCardDesc: "Talablar, funksional va byudjet parametrlarini to'ldirib, rasmiy buyurtma qoldiring.",
+      orderCardBtn: "Buyurtma berish sahifasiga o'tish",
+
+      processTitle: "Bog'langandan so'ng jarayon qanday kechadi?",
+      step1Title: '1. Tezkor muhokama',
+      step1Desc: "Loyihangiz maqsadi, auditoriyasi va asosiy vazifalarini chuqur tushunib olamiz.",
+      step2Title: '2. Bepul konsultatsiya va reja',
+      step2Desc: "Texnologik stek, tizim arxitekturasi va shaffof smetani shakllantirib beramiz.",
+      step3Title: '3. Professional ishlab chiqish',
+      step3Desc: "Bosqichma-bosqich ishlab chiqish, sinovdan o'tkazish va to'liq kafolatlangan topshirish.",
+
+      workingHoursTitle: 'Ish tartibi',
+      workingHoursDays: 'Dushanba — Shanba',
+      workingHoursTime: '07:00 — 22:00',
+      workingHoursNote: 'Telegram orqali istalgan vaqtda yozishingiz mumkin',
+
+      locationTitle: "Xizmat ko'rsatish formati",
+      locationValue: "Toshkent bo'ylab & Masofaviy (Remote)",
+      locationNote: "Dunyoning istalgan nuqtasidagi buyurtmachilar bilan ishlaymiz",
+
+      copyBadge: 'Nusxa olish',
+      copiedBadge: 'Nusxalandi!',
 
       partnershipTitle: 'Hamkorlik shartlari',
-      partner1Title: `Oldindan to'lov 30%`,
-      partner1Desc: `Loyiha boshlanishidan oldin 30% to'lov, qolgan qismi topshirilgandan keyin.`,
+      partner1Title: "Oldindan to'lov 30%",
+      partner1Desc: "Loyiha boshlanishidan oldin 30% to'lov, qolgan qismi topshirilgandan keyin.",
       partner2Title: 'Muddat kelishiladi',
       partner2Desc: 'Loyiha muddati boshida kelishiladi va har bir bosqich alohida nazorat qilinadi.',
-      partner3Title: `1 oy bepul qo'llab-quvvatlash`,
-      partner3Desc: `Loyiha topshirilgandan so'ng 1 oy davomida bepul texnik yordam beramiz.`,
+      partner3Title: "1 oy bepul qo'llab-quvvatlash",
+      partner3Desc: "Loyiha topshirilgandan so'ng 1 oy davomida bepul texnik yordam beramiz (ertalab 07:00 dan 22:00 gacha).",
     },
 
     order: {
@@ -282,7 +308,7 @@ export const translations = {
       nameLabel: 'Ismingiz *',
       namePlaceholder: `To'liq ismingiz`,
       contactLabel: 'Telefon yoki Telegram *',
-      contactPlaceholder: '+998 90 123 45 67 yoki @username',
+      contactPlaceholder: '+998 93 384 93 50 yoki @username',
       serviceLabel: 'Xizmat turi *',
       servicePlaceholder: 'Xizmat turini tanlang',
       serviceWebsite: 'Veb-sayt',
@@ -355,6 +381,7 @@ export const translations = {
   //  RUSSIAN
   // ─────────────────────────────────────────────────
   ru: {
+    abdurahim: abdurahimTranslations.ru,
     pageTitles: {
       '/': 'SoftCode_dev — Веб, Боты и AI-решения',
       '/xizmatlar': 'Услуги — SoftCode_dev',
@@ -479,8 +506,8 @@ export const translations = {
       why2Desc: 'Качественный результат в короткие сроки',
       why3Title: 'Качественный код',
       why3Desc: 'Чистый код, соответствующий современным стандартам',
-      why4Title: 'Поддержка 24/7',
-      why4Desc: 'Поддержка даже после сдачи проекта',
+      why4Title: 'Поддержка 07:00 — 22:00',
+      why4Desc: 'Поддержка с 07:00 до 22:00 даже после сдачи проекта',
 
       faqTitle: 'Часто задаваемые вопросы',
       faq1Q: 'Сколько времени занимает проект?',
@@ -488,7 +515,7 @@ export const translations = {
       faq2Q: 'Как происходит оплата?',
       faq2A: 'Предоплата 30%, остаток — после сдачи проекта. Возможна поэтапная оплата.',
       faq3Q: 'Есть ли поддержка после сдачи проекта?',
-      faq3A: 'Да, каждый проект включает 1 месяц бесплатной технической поддержки. Далее — по согласованной стоимости.',
+      faq3A: 'Да, каждый проект включает 1 месяц бесплатной технической поддержки (с 07:00 до 22:00). Далее — по согласованной стоимости.',
       faq4Q: 'Какие технологии вы используете?',
       faq4A: 'React, Next.js, Node.js, Python, PostgreSQL, MongoDB, Aiogram, OpenAI и другие современные технологии.',
 
@@ -548,7 +575,7 @@ export const translations = {
       s5f2: 'Добавление новых функций',
       s5f3: 'Мониторинг сервера',
       s5f4: 'Резервное копирование (backup)',
-      s5f5: 'Связь 24/7',
+      s5f5: 'Связь с 07:00 до 22:00',
       s5Duration: 'По договорённости',
       s5Price: '500 000 сум / мес',
 
@@ -599,26 +626,49 @@ export const translations = {
     contact: {
       eyebrow: 'Контакты',
       title: 'Свяжитесь с нами',
-      intro: 'Есть вопросы? Свяжитесь с нами удобным способом или отправьте сообщение',
+      intro: 'Есть вопросы или планируете новый проект? Свяжитесь с нами удобным способом и получите бесплатную экспертную консультацию.',
 
-      contactInfo: 'Контактная информация',
+      contactInfo: 'Каналы связи',
       telegram: 'Telegram',
+      telegramDesc: 'Для быстрого ответа и бесплатной консультации',
       phone: 'Телефон',
+      phoneDesc: 'Прямая связь в рабочее время',
       email: 'Email',
+      emailDesc: 'Для предложений и официальной документации',
       instagram: 'Instagram',
+      instagramDesc: 'Наши проекты и жизнь команды',
 
-      sendMessage: 'Отправить сообщение',
-      nameLabel: 'Ваше имя *',
-      namePlaceholder: 'Введите ваше имя',
-      contactLabel: 'Телефон или Telegram *',
-      contactPlaceholder: '+998 90 123 45 67 или @username',
-      messageLabel: 'Сообщение *',
-      messagePlaceholder: 'Напишите ваше сообщение...',
-      sendButton: 'Отправить',
-      sending: 'Отправляется...',
-      successMessage: 'Ваше сообщение отправлено! Мы ответим в ближайшее время.',
-      errorMessage: 'Не удалось отправить сообщение. Пожалуйста, попробуйте позже.',
-      closeAlert: 'Закрыть уведомление',
+      onlineStatus: 'Сейчас на связи',
+      responseTime: 'Время ответа: ~10-15 минут',
+
+      directConnectTitle: 'Есть идея? Реализуем её вместе!',
+      directConnectSubtitle: 'Свяжитесь с нами — наши специалисты детально изучат ваш проект и предложат оптимальное техническое решение, точную смету и сроки.',
+      openTelegram: 'Написать в Telegram',
+      callNow: 'Позвонить сейчас',
+
+      orderCardTitle: 'Есть готовое техзадание?',
+      orderCardDesc: 'Заполните параметры и цели вашего проекта, чтобы оформить детальную заявку.',
+      orderCardBtn: 'Перейти к оформлению заказа',
+
+      processTitle: 'Как строится процесс после обращения?',
+      step1Title: '1. Быстрое обсуждение',
+      step1Desc: 'Вникаем в цели бизнеса, аудиторию и ключевой функционал будущей системы.',
+      step2Title: '2. Бесплатная консультация и смета',
+      step2Desc: 'Формируем стек технологий, архитектуру решения и прозрачный поэтапный план.',
+      step3Title: '3. Профессиональная разработка',
+      step3Desc: 'Чистый код, регулярные демо-отчеты и 1 месяц гарантийной поддержки после сдачи.',
+
+      workingHoursTitle: 'Режим работы',
+      workingHoursDays: 'Понедельник — Суббота',
+      workingHoursTime: '07:00 — 22:00',
+      workingHoursNote: 'В Telegram можно оставлять сообщения круглосуточно',
+
+      locationTitle: 'Формат работы',
+      locationValue: 'По Ташкенту и Remote (удаленно)',
+      locationNote: 'Работаем с клиентами из любых городов и стран',
+
+      copyBadge: 'Копировать',
+      copiedBadge: 'Скопировано!',
 
       partnershipTitle: 'Условия сотрудничества',
       partner1Title: 'Предоплата 30%',
@@ -626,7 +676,7 @@ export const translations = {
       partner2Title: 'Сроки согласуются',
       partner2Desc: 'Сроки проекта согласуются в начале, каждый этап контролируется отдельно.',
       partner3Title: '1 месяц бесплатной поддержки',
-      partner3Desc: 'После сдачи проекта предоставляем 1 месяц бесплатной технической поддержки.',
+      partner3Desc: 'После сдачи проекта предоставляем 1 месяц бесплатной технической поддержки (с 07:00 до 22:00).',
     },
 
     order: {
@@ -637,7 +687,7 @@ export const translations = {
       nameLabel: 'Ваше имя *',
       namePlaceholder: 'Полное имя',
       contactLabel: 'Телефон или Telegram *',
-      contactPlaceholder: '+998 90 123 45 67 или @username',
+      contactPlaceholder: '+998 93 384 93 50 или @username',
       serviceLabel: 'Тип услуги *',
       servicePlaceholder: 'Выберите тип услуги',
       serviceWebsite: 'Веб-сайт',
@@ -710,6 +760,7 @@ export const translations = {
   //  ENGLISH
   // ─────────────────────────────────────────────────
   en: {
+    abdurahim: abdurahimTranslations.en,
     pageTitles: {
       '/': 'SoftCode_dev — Web, Bot & AI Solutions',
       '/xizmatlar': 'Services — SoftCode_dev',
@@ -834,8 +885,8 @@ export const translations = {
       why2Desc: 'Quality results delivered in short timeframes',
       why3Title: 'Clean Code',
       why3Desc: 'Clean code that meets modern standards',
-      why4Title: '24/7 Support',
-      why4Desc: 'Ongoing support even after project delivery',
+      why4Title: '07:00 — 22:00 Support',
+      why4Desc: 'Support from 07:00 to 22:00 even after project delivery',
 
       faqTitle: 'Frequently Asked Questions',
       faq1Q: 'How long does a project take?',
@@ -843,7 +894,7 @@ export const translations = {
       faq2Q: 'How is payment handled?',
       faq2A: '30% upfront, the remaining balance after delivery. Milestone-based payments are also available.',
       faq3Q: 'Is there support after project delivery?',
-      faq3A: 'Yes, every project includes 1 month of free technical support. After that, we continue at an agreed-upon rate.',
+      faq3A: 'Yes, every project includes 1 month of free technical support (07:00 to 22:00). After that, we continue at an agreed-upon rate.',
       faq4Q: 'What technologies do you use?',
       faq4A: 'React, Next.js, Node.js, Python, PostgreSQL, MongoDB, Aiogram, OpenAI, and other modern technologies.',
 
@@ -903,7 +954,7 @@ export const translations = {
       s5f2: 'Adding new features',
       s5f3: 'Server monitoring',
       s5f4: 'Backup',
-      s5f5: '24/7 communication',
+      s5f5: '07:00 to 22:00 communication',
       s5Duration: 'Negotiable',
       s5Price: '500,000 UZS / month',
 
@@ -954,26 +1005,49 @@ export const translations = {
     contact: {
       eyebrow: 'Contact',
       title: 'Get in Touch',
-      intro: 'Have questions? Reach out to us in a convenient way or send a message',
+      intro: 'Have questions or planning a project? Reach out through your preferred channel for a free professional consultation.',
 
-      contactInfo: 'Contact Information',
+      contactInfo: 'Channels',
       telegram: 'Telegram',
+      telegramDesc: 'For instant replies and free project consultation',
       phone: 'Phone',
+      phoneDesc: 'Direct phone call during working hours',
       email: 'Email',
+      emailDesc: 'For proposals and formal documentation',
       instagram: 'Instagram',
+      instagramDesc: 'Follow our latest projects and team updates',
 
-      sendMessage: 'Send a Message',
-      nameLabel: 'Your Name *',
-      namePlaceholder: 'Enter your name',
-      contactLabel: 'Phone or Telegram *',
-      contactPlaceholder: '+998 90 123 45 67 or @username',
-      messageLabel: 'Message *',
-      messagePlaceholder: 'Write your message...',
-      sendButton: 'Send',
-      sending: 'Sending...',
-      successMessage: 'Your message has been sent! We will reply shortly.',
-      errorMessage: 'Failed to send the message. Please try again later.',
-      closeAlert: 'Close notification',
+      onlineStatus: 'Online Now',
+      responseTime: 'Response time: ~10-15 minutes',
+
+      directConnectTitle: "Have an idea? Let's bring it to life!",
+      directConnectSubtitle: 'Get in touch with us — our developers will assess your goals and prepare the optimal tech stack, clear timeline, and budget.',
+      openTelegram: 'Chat on Telegram',
+      callNow: 'Call Us Now',
+
+      orderCardTitle: 'Have a detailed brief ready?',
+      orderCardDesc: 'Fill in your requirements and project parameters to submit a full order inquiry.',
+      orderCardBtn: 'Go to Order Page',
+
+      processTitle: 'What happens after reaching out?',
+      step1Title: '1. Quick Discovery',
+      step1Desc: 'We review your business goals, target audience, and key project requirements.',
+      step2Title: '2. Free Consultation & Plan',
+      step2Desc: 'We assemble the technology stack, project architecture, and a transparent estimate.',
+      step3Title: '3. Professional Delivery',
+      step3Desc: 'Clean code, stage-by-stage testing, and full warranty support upon deployment.',
+
+      workingHoursTitle: 'Working Hours',
+      workingHoursDays: 'Monday — Saturday',
+      workingHoursTime: '07:00 — 22:00',
+      workingHoursNote: 'You can leave a message on Telegram 24/7',
+
+      locationTitle: 'Service Mode',
+      locationValue: 'Across Tashkent & Remote Worldwide',
+      locationNote: 'We collaborate with local and international partners',
+
+      copyBadge: 'Copy',
+      copiedBadge: 'Copied!',
 
       partnershipTitle: 'Partnership Terms',
       partner1Title: '30% Upfront Payment',
@@ -981,7 +1055,7 @@ export const translations = {
       partner2Title: 'Timeline by Agreement',
       partner2Desc: 'Project timeline is agreed upon upfront and each milestone is monitored separately.',
       partner3Title: '1 Month Free Support',
-      partner3Desc: 'We provide 1 month of free technical support after project delivery.',
+      partner3Desc: 'We provide 1 month of free technical support after project delivery (07:00 to 22:00).',
     },
 
     order: {
@@ -992,7 +1066,7 @@ export const translations = {
       nameLabel: 'Your Name *',
       namePlaceholder: 'Full name',
       contactLabel: 'Phone or Telegram *',
-      contactPlaceholder: '+998 90 123 45 67 or @username',
+      contactPlaceholder: '+998 93 384 93 50 or @username',
       serviceLabel: 'Service Type *',
       servicePlaceholder: 'Select a service type',
       serviceWebsite: 'Website',

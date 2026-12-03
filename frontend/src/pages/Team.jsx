@@ -2,19 +2,23 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { PageIntro, Reveal } from '../components/UI'
 import { useLanguage } from '../i18n/LanguageContext'
+import { abdurahim } from '../data/abdurahim'
 
 const members = [
+  abdurahim,
   {
     id: 'begzod',
-    name: 'Begzod',
-    role: 'Frontend Lead',
+    name: 'Begzod Mavlonov',
+    role: 'Middle Python Backend Developer | IT Tutor',
+    avatar: '/portfolio_rasm.png',
     initials: 'B',
-    techs: ['React', 'TypeScript', 'Tailwind', 'Next.js'],
+    techs: ['Python', 'Django', 'FastAPI', 'Docker', 'React'],
   },
   {
     id: 'sardor',
     name: 'Sardor',
     role: 'Backend Developer',
+    avatar: null,
     initials: 'S',
     techs: ['Python', 'Node.js', 'PostgreSQL', 'FastAPI'],
   },
@@ -22,6 +26,7 @@ const members = [
     id: 'amir',
     name: 'Amir',
     role: 'Frontend Developer',
+    avatar: null,
     initials: 'A',
     techs: ['React', 'JavaScript', 'Tailwind', 'Figma'],
   },
@@ -41,10 +46,24 @@ function Team() {
           {members.map((member) => (
             <Reveal key={member.id} className="card card-hover">
               <div className="card-body items-center text-center">
-                {/* Avatar placeholder */}
-                <div className="avatar-mark mb-4 flex h-24 w-24 items-center justify-center rounded-full text-3xl font-bold">
-                  {member.initials}
-                </div>
+                {/* Avatar */}
+                {member.avatar ? (
+                  <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full overflow-hidden ring-2 ring-primary/40 shadow-md">
+                    <img
+                      src={member.avatar}
+                      alt={member.name}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.target.onerror = null
+                        e.target.src = '/portfolio_rasm.jpg'
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div className="avatar-mark mb-4 flex h-24 w-24 items-center justify-center rounded-full text-3xl font-bold">
+                    {member.initials}
+                  </div>
+                )}
                 <h2 className="card-title text-xl">{member.name}</h2>
                 <p className="text-primary font-medium">{member.role}</p>
                 <div className="flex flex-wrap justify-center gap-2 mt-3">
