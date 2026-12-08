@@ -1,3 +1,4 @@
+import { odiljon } from '../data/odiljon'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { PageIntro, Reveal } from '../components/UI'
@@ -6,6 +7,7 @@ import { abdurahim } from '../data/abdurahim'
 
 const members = [
   abdurahim,
+  odiljon,
   {
     id: 'begzod',
     name: 'Begzod Mavlonov',
@@ -13,22 +15,6 @@ const members = [
     avatar: '/portfolio_rasm.png',
     initials: 'B',
     techs: ['Python', 'Django', 'FastAPI', 'Docker', 'React'],
-  },
-  {
-    id: 'sardor',
-    name: 'Sardor',
-    role: 'Backend Developer',
-    avatar: null,
-    initials: 'S',
-    techs: ['Python', 'Node.js', 'PostgreSQL', 'FastAPI'],
-  },
-  {
-    id: 'amir',
-    name: 'Amir',
-    role: 'Frontend Developer',
-    avatar: null,
-    initials: 'A',
-    techs: ['React', 'JavaScript', 'Tailwind', 'Figma'],
   },
 ]
 
@@ -44,7 +30,10 @@ function Team() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {members.map((member) => (
-            <Reveal key={member.id} className="card card-hover">
+            <Reveal key={member.id} className="card card-hover relative">
+              {member.id === abdurahim.id && (
+                <span className="badge badge-primary absolute top-0 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">Founder</span>
+              )}
               <div className="card-body items-center text-center">
                 {/* Avatar */}
                 {member.avatar ? (
@@ -52,7 +41,7 @@ function Team() {
                     <img
                       src={member.avatar}
                       alt={member.name}
-                      className="w-full h-full object-cover"
+                      className={`w-full h-full object-cover ${member.id === odiljon.id ? "odiljon-avatar-photo" : ""}`}
                       onError={(e) => {
                         e.target.onerror = null
                         e.target.src = '/portfolio_rasm.jpg'

@@ -1,3 +1,4 @@
+import { odiljon } from '../data/odiljon'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/UI'
@@ -24,6 +25,7 @@ function Home() {
         imageRef.current.style.transform = `translate3d(0, ${distance * 0.08}px, 0) scale(1.04)`
       })
     }
+    update()
     window.addEventListener('scroll', update, { passive: true })
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', update) }
   }, [])
@@ -103,21 +105,23 @@ function Home() {
             {t('home.teamSubtitle')}
           </p>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {[
               abdurahim,
+              odiljon,
               { id: 'begzod', name: 'Begzod Mavlonov', role: 'Middle Python Backend Developer', avatar: '/portfolio_rasm.png', initials: 'B', techs: ['Python', 'Django', 'FastAPI', 'Docker'] },
-              { id: 'sardor', name: 'Sardor', role: t('home.roleBackend'), avatar: null, initials: 'S', techs: ['Python', 'Node.js', 'PostgreSQL'] },
-              { id: 'amir', name: 'Amir', role: t('home.roleFrontend'), avatar: null, initials: 'A', techs: ['React', 'JavaScript', 'Figma'] },
             ].map((member) => (
-              <Reveal key={member.id} className="card card-hover">
+              <Reveal key={member.id} className="card card-hover relative">
+                {member.id === abdurahim.id && (
+                  <span className="badge badge-primary absolute top-0 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">Founder</span>
+                )}
                 <div className="card-body items-center text-center">
                   {member.avatar ? (
                     <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full overflow-hidden ring-2 ring-primary/40 shadow-md">
                       <img
                         src={member.avatar}
                         alt={member.name}
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full object-cover ${member.id === odiljon.id ? "odiljon-avatar-photo" : ""}`}
                         onError={(e) => {
                           e.target.onerror = null
                           if (member.id === 'begzod') e.target.src = '/portfolio_rasm.jpg'
