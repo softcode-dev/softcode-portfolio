@@ -1,3 +1,4 @@
+import { odiljon } from '../data/odiljon'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { PageIntro, Reveal } from '../components/UI'
@@ -5,6 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { abdurahim } from '../data/abdurahim'
 
 const members = [
+  odiljon,
   abdurahim,
   {
     id: 'begzod',
@@ -52,7 +54,7 @@ function Team() {
                     <img
                       src={member.avatar}
                       alt={member.name}
-                      className="w-full h-full object-cover"
+                      className={`w-full h-full object-cover ${member.id === odiljon.id ? "odiljon-avatar-photo" : ""}`}
                       onError={(e) => {
                         e.target.onerror = null
                         e.target.src = '/portfolio_rasm.jpg'

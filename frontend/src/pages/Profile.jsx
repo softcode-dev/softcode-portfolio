@@ -1,3 +1,5 @@
+import OdiljonResume from '../components/OdiljonResume'
+import { odiljon } from '../data/odiljon'
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import {
@@ -54,6 +56,7 @@ function GithubIcon({ size = 18, className = '' }) {
 }
 
 const membersData = {
+  [odiljon.id]: odiljon,
   [abdurahim.id]: abdurahim,
   begzod: {
     isDetailedResume: true,
@@ -975,7 +978,9 @@ function Profile() {
           </Link>
         </div>
 
-        {member === abdurahim ? (
+        {member === odiljon ? (
+          <OdiljonResume />
+        ) : member === abdurahim ? (
           <AbdurahimResume />
         ) : member.isDetailedResume ? (
           <BegzodResume data={member} lang={lang} t={t} />

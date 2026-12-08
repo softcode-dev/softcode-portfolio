@@ -1,4 +1,5 @@
 @import "tailwindcss";
+.odiljon-avatar-photo { transform: scale(1.15); transform-origin: 52% 25%; }
 @plugin "daisyui" {
   themes: night --default, dark, light;
 }

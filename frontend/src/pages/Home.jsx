@@ -1,3 +1,4 @@
+import { odiljon } from '../data/odiljon'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/UI'
@@ -105,6 +106,7 @@ function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
+              odiljon,
               { id: 'begzod', name: 'Begzod Mavlonov', role: 'Middle Python Backend Developer', avatar: '/portfolio_rasm.png', initials: 'B', techs: ['Python', 'Django', 'FastAPI', 'Docker'] },
               { id: 'sardor', name: 'Sardor', role: t('home.roleBackend'), avatar: null, initials: 'S', techs: ['Python', 'Node.js', 'PostgreSQL'] },
               { id: 'amir', name: 'Amir', role: t('home.roleFrontend'), avatar: null, initials: 'A', techs: ['React', 'JavaScript', 'Figma'] },
@@ -116,7 +118,7 @@ function Home() {
                       <img
                         src={member.avatar}
                         alt={member.name}
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full object-cover ${member.id === odiljon.id ? "odiljon-avatar-photo" : ""}`}
                         onError={(e) => {
                           e.target.onerror = null
                           e.target.src = '/portfolio_rasm.jpg'
