@@ -2,6 +2,7 @@
   id: 'abdurahim-salimov',
   name: 'Abdurahim Salimov',
   role: 'Founder & Frontend Developer',
+  founder: true,
   avatar: '/abdurahim-salimov.jpg',
   initials: 'AS',
   techs: ['React', 'JavaScript', 'Tailwind CSS', 'Node.js'],

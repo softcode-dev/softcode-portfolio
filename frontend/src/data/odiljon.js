@@ -4,6 +4,7 @@ export const odiljon = {
   role: 'MERN Stack Developer & AI Integration',
   initials: 'OX',
   avatar: '/odiljon-xamidullayev.jpg',
+  avatarClass: 'odiljon-avatar-photo',
   techs: ['React', 'Node.js', 'MongoDB', 'AI Integration'],
   contacts: [
     { label: '+998 93 574 79 84', href: 'tel:+998935747984' },

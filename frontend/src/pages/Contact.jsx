@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Send,
   Phone,
@@ -20,19 +20,24 @@ import {
   Rocket,
 } from 'lucide-react'
 import { PageIntro, Reveal } from '../components/UI'
+import { site } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 
 function Contact() {
   const { t } = useLanguage()
   const [copiedKey, setCopiedKey] = useState('')
+  const copyTimer = useRef(null)
 
-  const handleCopy = (key, text) => {
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(text)
+  useEffect(() => () => clearTimeout(copyTimer.current), [])
+
+  const handleCopy = async (key, text) => {
+    try {
+      await navigator.clipboard.writeText(text)
       setCopiedKey(key)
-      setTimeout(() => {
-        setCopiedKey('')
-      }, 2000)
+      clearTimeout(copyTimer.current)
+      copyTimer.current = setTimeout(() => setCopiedKey(''), 2000)
+    } catch {
+      setCopiedKey('')
     }
   }
 
@@ -42,9 +47,9 @@ function Contact() {
       icon: <Send size={22} />,
       title: t('contact.telegram'),
       desc: t('contact.telegramDesc'),
-      value: '@softcode_dev',
-      rawCopy: '@softcode_dev',
-      href: 'https://t.me/softcode_dev',
+      value: site.telegramDisplay,
+      rawCopy: site.telegramDisplay,
+      href: site.telegram,
       external: true,
       featured: true,
     },
@@ -53,9 +58,9 @@ function Contact() {
       icon: <Phone size={22} />,
       title: t('contact.phone'),
       desc: t('contact.phoneDesc'),
-      value: '+998 93 384 93 50',
-      rawCopy: '+998933849350',
-      href: 'tel:+998933849350',
+      value: site.phone,
+      rawCopy: site.phoneRaw,
+      href: `tel:${site.phoneRaw}`,
       external: false,
     },
     {
@@ -63,9 +68,9 @@ function Contact() {
       icon: <Mail size={22} />,
       title: t('contact.email'),
       desc: t('contact.emailDesc'),
-      value: 'info@softcode.uz',
-      rawCopy: 'info@softcode.uz',
-      href: 'mailto:info@softcode.uz',
+      value: site.email,
+      rawCopy: site.email,
+      href: `mailto:${site.email}`,
       external: false,
     },
     {
@@ -73,9 +78,9 @@ function Contact() {
       icon: <Camera size={22} />,
       title: t('contact.instagram'),
       desc: t('contact.instagramDesc'),
-      value: '@softcode_dev',
-      rawCopy: 'https://instagram.com/softcode_dev',
-      href: 'https://instagram.com/softcode_dev',
+      value: site.instagramDisplay,
+      rawCopy: site.instagramDisplay,
+      href: site.instagram,
       external: true,
     },
   ]
@@ -246,7 +251,7 @@ function Contact() {
                 {/* To'g'ridan-to'g'ri aloqa tugmalari */}
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <a
-                    href="https://t.me/softcode_dev"
+                    href={site.telegram}
                     target="_blank"
                     rel="noreferrer"
                     className="btn btn-primary shadow-lg shadow-primary/25 hover:shadow-primary/40 gap-2 font-bold px-6 text-white"
@@ -256,7 +261,7 @@ function Contact() {
                   </a>
 
                   <a
-                    href="tel:+998933849350"
+                    href={`tel:${site.phoneRaw}`}
                     className="btn btn-outline border-base-content/20 hover:border-primary hover:bg-primary/10 gap-2 font-semibold px-6"
                   >
                     <PhoneCall size={18} className="text-primary" />
@@ -316,7 +321,7 @@ function Contact() {
               </div>
 
               <a
-                href="https://t.me/softcode_dev"
+                href={site.telegram}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-primary btn-sm sm:btn-md shrink-0 gap-1.5 self-stretch sm:self-auto shadow-md shadow-primary/20 text-white"

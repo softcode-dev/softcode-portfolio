@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArrowDown, ArrowUpRight, Code, GitBranch, GraduationCap, Phone, Send, Target } from 'lucide-react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { odiljon, odiljonCopy } from '../data/odiljon'
@@ -8,6 +9,7 @@ const descriptionClass = 'break-words leading-relaxed text-base-content/80'
 
 export default function OdiljonResume() {
   const { lang } = useLanguage()
+  const [photoFailed, setPhotoFailed] = useState(false)
   const copy = odiljonCopy[lang] || odiljonCopy.uz
   const sections = [
     ['about', copy.about],
@@ -20,14 +22,24 @@ export default function OdiljonResume() {
     <article aria-labelledby="odiljon-name" className="space-y-6 sm:space-y-8">
       <header className="grid overflow-hidden rounded-3xl border border-base-content/10 bg-base-300 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="flex items-center justify-center bg-linear-to-br from-primary/15 via-base-200 to-base-300 px-5 pt-6 sm:p-8 md:border-e md:border-base-content/10">
-          <img
-            src={odiljon.avatar}
-            alt={odiljon.name}
-            width="1254"
-            height="1254"
-            fetchPriority="high"
-            className="aspect-square w-full max-w-52 rounded-2xl border border-primary/25 object-cover sm:max-w-64 md:max-w-none"
-          />
+          {photoFailed ? (
+            <div
+              aria-hidden="true"
+              className="grid aspect-square w-full max-w-52 place-items-center rounded-2xl border border-primary/25 bg-base-200 text-4xl font-bold text-primary sm:max-w-64 md:max-w-none"
+            >
+              {odiljon.initials}
+            </div>
+          ) : (
+            <img
+              src={odiljon.avatar}
+              alt={odiljon.name}
+              width="1254"
+              height="1254"
+              fetchPriority="high"
+              onError={() => setPhotoFailed(true)}
+              className="aspect-square w-full max-w-52 rounded-2xl border border-primary/25 object-cover sm:max-w-64 md:max-w-none"
+            />
+          )}
         </div>
         <div className="flex min-w-0 flex-col items-start justify-center p-5 sm:p-8 lg:p-10">
           <p className="eyebrow">SoftCode_dev</p>
