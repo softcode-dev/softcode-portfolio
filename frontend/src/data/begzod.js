@@ -1,0 +1,213 @@
+import {
+  BookOpen,
+  Database,
+  GraduationCap,
+  Layout,
+  Lightbulb,
+  Rocket,
+  Server,
+  ShieldCheck,
+  Users,
+  Wrench,
+} from 'lucide-react'
+
+export const begzod = {
+  id: 'begzod',
+  name: 'Begzod Mavlonov',
+  role: 'Middle Python Backend Developer | IT Tutor',
+  avatar: '/portfolio_rasm.png',
+  initials: 'B',
+  techs: ['Python', 'Django', 'FastAPI', 'Docker', 'React'],
+  address: 'Toshkent, O‘zbekiston',
+  email: 'begzodmavlonov250@gmail.com',
+  github: 'https://github.com/BEgzod60',
+  githubDisplay: 'github.com/BEgzod60',
+  phone: '+998 93 384 9350',
+  phoneRaw: '+998933849350',
+  telegram: 'https://t.me/begzodmavlonov',
+  telegramDisplay: '@begzodmavlonov',
+  website: 'https://begzod-portfolio.vercel.app/#top',
+  websiteDisplay: 'begzod-portfolio.vercel.app',
+
+  about: {
+    uz: "Axborot texnologiyalari sohasida rivojlanayotgan, Python Backend Development va zamonaviy web texnologiyalariga qiziquvchi yosh mutaxassisman. IT sohasida 1,5 yillik ta'lim va amaliy o‘rganish tajribasiga egaman. Hozirda Mars IT o‘quv markazida Tutor (yordamchi o‘qituvchi) sifatida faoliyat yuritaman. Ushbu faoliyat davomida o‘quvchilar bilan ishlash, ularga texnik bilimlarni tushuntirish va ta'lim jarayonini tashkil etishda ishtirok etaman. Amaliy loyihalar yaratish, yangi texnologiyalarni o‘rganish hamda professional dasturchi sifatida rivojlanishga intilaman.",
+    ru: "Развивающийся специалист в сфере информационных технологий, увлеченный разработкой backend на Python и современными веб-технологиями. Имею 1,5 года образования и практического обучения в IT. В настоящее время работаю тьютором (ассистентом преподавателя) в учебном центре Mars IT. В рамках этой деятельности обучаю студентов, объясняю технические концепции и организую учебный процесс. Стремлюсь к созданию практических проектов, изучению новых технологий и профессиональному росту.",
+    en: "An emerging IT professional passionate about Python Backend Development and modern web technologies. I possess 1.5 years of comprehensive training and hands-on learning experience in IT. Currently serving as a Tutor (Assistant Instructor) at Mars IT Academy, guiding students through technical concepts, practical tasks, and curriculum execution. Committed to building practical, scalable software solutions and continuously growing as a professional software engineer.",
+  },
+
+  careerGoal: {
+    uz: "IT sohasida professional tajribamni oshirish, zamonaviy texnologiyalar asosida sifatli dasturiy mahsulotlar yaratish, kuchli jamoada ishlash va Backend Development yo‘nalishida malakali mutaxassis bo‘lib yetishish.",
+    ru: "Повышение профессионального опыта в сфере IT, создание качественных программных продуктов на базе современных технологий, работа в сильной команде и становление высококвалифицированным специалистом по Backend-разработке.",
+    en: "To advance my professional expertise in the IT industry, engineer high-quality software products leveraging modern technology stacks, collaborate within a strong development team, and excel as an accomplished Backend Engineer.",
+  },
+
+  experience: [
+    {
+      company: 'Mars IT o‘quv markazi',
+      role: 'Tutor (Yordamchi o‘qituvchi)',
+      period: '2026 — Hozirgi vaqtgacha (4 oy)',
+      badge: 'Hozirda faol',
+      duties: [
+        'O‘quvchilarga IT va dasturlash bo‘yicha ta\'lim jarayonida yordam berish.',
+        'Dars jarayonida o‘quvchilarning savollariga javob berish.',
+        'Amaliy topshiriqlarni bajarishda ko‘maklashish.',
+        'O‘quvchilarning bilimlarini mustahkamlashga yordam berish.',
+        'Asosiy o‘qituvchi bilan hamkorlikda ta\'lim jarayonini tashkil etish.',
+      ],
+    },
+  ],
+
+  education: [
+    {
+      institution: 'Toshkent davlat agrar universiteti (TDAU)',
+      field: 'Axborot tizimlari va texnologiyalari',
+      status: '1-kurs — Hozirda tahsil olmoqda',
+    },
+    {
+      institution: 'IT Professional ta\'lim kurslari',
+      field: 'IT va dasturlash yo‘nalishida chuqur ta\'lim',
+      status: '1,5 yil davomida amaliy va nazariy bilimlar',
+    },
+  ],
+
+  skillCategories: [
+    {
+      title: 'Backend Development',
+      icon: Server,
+      color: 'text-blue-400',
+      skills: [
+        'Python',
+        'Django',
+        'Django REST Framework',
+        'FastAPI',
+        'REST API',
+        'SimpleJWT',
+        'Aiogram',
+        'Docker',
+        'AI Enginering',
+        'Claude',
+        'Antigravity',
+        'Codex',
+      ],
+    },
+    {
+      title: 'Frontend Development',
+      icon: Layout,
+      color: 'text-sky-400',
+      skills: [
+        'HTML',
+        'CSS',
+        'JavaScript',
+        'React',
+        'Next.js',
+        'Tailwind CSS',
+        'UI/UX design',
+      ],
+    },
+    {
+      title: 'Database',
+      icon: Database,
+      color: 'text-emerald-400',
+      skills: ['PostgreSQL', 'Redis', 'SQL'],
+    },
+    {
+      title: 'Tools & Technologies',
+      icon: Wrench,
+      color: 'text-amber-400',
+      skills: ['Git va GitHub', 'Docker', 'Linux', 'API Testing'],
+    },
+  ],
+
+  projects: [
+    {
+      name: 'UPscore — Online Education Platform',
+      badge: 'FastAPI • Next.js • Telegram Bot',
+      link: 'https://upscore.uz',
+      desc: [
+        'Online imtihon va test platformasini ishlab chiqish.',
+        'CEFR va boshqa imtihonlarga tayyorlanish tizimi.',
+        'O‘quv markazlari va administratorlar uchun boshqaruv tizimi.',
+        'FastAPI, Next.js va Telegram Bot texnologiyalaridan foydalanish.',
+      ],
+    },
+    {
+      name: 'Iymon — Islamic Digital Platform',
+      badge: 'Django • React • PWA',
+      link: 'https://test.iymanim.uz',
+      desc: [
+        'Namoz vaqtlari va Qibla yo‘nalishini ko‘rsatish.',
+        'Qur\'on, suralar va tasbeh bo‘limlarini ishlab chiqish.',
+        'Foydalanuvchilar uchun qulay web/PWA platforma yaratish.',
+        'Django va React texnologiyalaridan foydalanish.',
+      ],
+    },
+    {
+      name: 'Begzod Portfolio — Personal Web Portfolio',
+      badge: 'React • Next.js • Tailwind CSS',
+      link: 'https://begzod-portfolio.vercel.app/#top',
+      desc: [
+        'Shaxsiy rezyume va interaktiv portfolio veb-sayti.',
+        'Loyihalar taqdimoti va texnologiyalar ko‘rgazmasi.',
+        'Zamonaviy UI/UX dizayn va responsive mobil moslashuvchanlik.',
+        'Vercel platformasida tezkor global deploy.',
+      ],
+    },
+  ],
+
+  softSkills: [
+    {
+      title: 'Jamoada ishlash qobiliyati',
+      desc: 'Frontend, backend va dizaynerlar bilan o‘zaro samarali muloqot, Git jamoaviy arxitekturasi va umumiy g‘oyalar sari birgalikda intilish.',
+      icon: Users,
+      color: 'text-sky-400',
+      bg: 'bg-sky-500/10',
+      borderHover: 'hover:border-sky-500/40',
+      badge: 'Jamoaviy hamkorlik',
+    },
+    {
+      title: 'Mas\'uliyatlilik',
+      desc: 'Topshiriqlarni o‘z vaqtida, sifatli va ishonchli bajarish. Kod xavfsizligi, ma\'lumotlar yaxlitligi va arxitektura barqarorligiga to‘liq javobgarlik.',
+      icon: ShieldCheck,
+      color: 'text-emerald-400',
+      bg: 'bg-emerald-500/10',
+      borderHover: 'hover:border-emerald-500/40',
+      badge: 'Ishonchlilik',
+    },
+    {
+      title: 'Mustaqil o‘rganish',
+      desc: 'Yangi texnologiyalar, AI vositalari va rasmiy texnik hujjatlarni (documentation) chuqur mustaqil tahlil qilish va amaliyotga tez tatbiq etish.',
+      icon: BookOpen,
+      color: 'text-indigo-400',
+      bg: 'bg-indigo-500/10',
+      borderHover: 'hover:border-indigo-500/40',
+      badge: 'Self-learning',
+    },
+    {
+      title: 'Muammolarga yechim topish',
+      desc: 'Texnik qiyinchiliklar, murakkab biznes mantiq va dasturdagi buglarni xotirjamlik hamda chuqur analitik yondashuv bilan samarali bartaraf etish.',
+      icon: Lightbulb,
+      color: 'text-amber-400',
+      bg: 'bg-amber-500/10',
+      borderHover: 'hover:border-amber-500/40',
+      badge: 'Problem Solving',
+    },
+    {
+      title: 'Bilimlarni boshqalarga tushuntirish',
+      desc: 'Mars IT Tutor tajribasi asosida o‘quvchilar va shogirdlarga murakkab IT tushunchalarini sodda, qiziqarli va tushunarli tilda yetkaza olish.',
+      icon: GraduationCap,
+      color: 'text-purple-400',
+      bg: 'bg-purple-500/10',
+      borderHover: 'hover:border-purple-500/40',
+      badge: 'Tutor & Mentor',
+    },
+    {
+      title: 'Tez o‘zlashtirish va rivojlanish',
+      desc: 'Tez o‘zgaruvchan texnologik muhitga moslashish, yangi vositalarni tezkorlik bilan o‘rganish va professional mutaxassis bo‘lib o‘sishga intilish.',
+      icon: Rocket,
+      color: 'text-rose-400',
+      bg: 'bg-rose-500/10',
+      borderHover: 'hover:border-rose-500/40',
+      badge: 'Tezkor rivojlanish',
+    },
+  ],
+}

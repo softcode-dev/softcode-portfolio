@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Mail, Phone, Send } from 'lucide-react'
+import { site } from '../data/site'
 import { useLanguage } from '../i18n/LanguageContext'
 
 function Footer() {
@@ -40,14 +41,14 @@ function Footer() {
 
         <div className="flex flex-col items-start gap-3 text-sm">
           <h2 className="mb-2 font-semibold text-base-content">{t('footer.contact')}</h2>
-          <a href="https://t.me/softcode_dev" target="_blank" rel="noreferrer" className="contact-link flex items-center gap-2 text-base-content/70 hover:text-primary transition-colors">
+          <a href={site.telegram} target="_blank" rel="noreferrer" className="contact-link flex items-center gap-2 text-base-content/70 hover:text-primary transition-colors">
             <Send size={16} /> Telegram <ArrowUpRight size={13} />
           </a>
-          <a href="tel:+998933849350" className="contact-link flex items-center gap-2 text-base-content/70 hover:text-primary transition-colors">
-            <Phone size={16} /> +998 93 384 93 50
+          <a href={`tel:${site.phoneRaw}`} className="contact-link flex items-center gap-2 text-base-content/70 hover:text-primary transition-colors">
+            <Phone size={16} /> {site.phone}
           </a>
-          <a href="mailto:info@softcode.uz" className="contact-link flex items-center gap-2 text-base-content/70 hover:text-primary transition-colors">
-            <Mail size={16} /> info@softcode.uz
+          <a href={`mailto:${site.email}`} className="contact-link flex items-center gap-2 text-base-content/70 hover:text-primary transition-colors">
+            <Mail size={16} /> {site.email}
           </a>
         </div>
       </div>

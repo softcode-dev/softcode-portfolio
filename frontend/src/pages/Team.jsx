@@ -1,22 +1,8 @@
-import { odiljon } from '../data/odiljon'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { PageIntro, Reveal } from '../components/UI'
 import { useLanguage } from '../i18n/LanguageContext'
-import { abdurahim } from '../data/abdurahim'
-
-const members = [
-  abdurahim,
-  odiljon,
-  {
-    id: 'begzod',
-    name: 'Begzod Mavlonov',
-    role: 'Middle Python Backend Developer | IT Tutor',
-    avatar: '/portfolio_rasm.png',
-    initials: 'B',
-    techs: ['Python', 'Django', 'FastAPI', 'Docker', 'React'],
-  },
-]
+import { teamMembers } from '../data/team'
 
 function Team() {
   const { t } = useLanguage()
@@ -28,10 +14,10 @@ function Team() {
           {t('team.intro')}
         </PageIntro>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {members.map((member) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {teamMembers.map((member) => (
             <Reveal key={member.id} className="card card-hover relative">
-              {member.id === abdurahim.id && (
+              {member.founder && (
                 <span className="badge badge-primary absolute top-0 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">Founder</span>
               )}
               <div className="card-body items-center text-center">
@@ -41,7 +27,7 @@ function Team() {
                     <img
                       src={member.avatar}
                       alt={member.name}
-                      className={`w-full h-full object-cover ${member.id === odiljon.id ? "odiljon-avatar-photo" : ""}`}
+                      className={`w-full h-full object-cover ${member.avatarClass || ''}`}
                       onError={(e) => {
                         e.target.onerror = null
                         e.target.src = '/portfolio_rasm.jpg'

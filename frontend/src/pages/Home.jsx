@@ -1,8 +1,7 @@
-import { odiljon } from '../data/odiljon'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/UI'
-import { abdurahim } from '../data/abdurahim'
+import { teamMembers } from '../data/team'
 import { useLanguage } from '../i18n/LanguageContext'
 import {
   ArrowRight, Globe, Bot, BrainCircuit, Users, Zap, ShieldCheck, HeadphonesIcon,
@@ -105,14 +104,10 @@ function Home() {
             {t('home.teamSubtitle')}
           </p>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {[
-              abdurahim,
-              odiljon,
-              { id: 'begzod', name: 'Begzod Mavlonov', role: 'Middle Python Backend Developer', avatar: '/portfolio_rasm.png', initials: 'B', techs: ['Python', 'Django', 'FastAPI', 'Docker'] },
-            ].map((member) => (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {teamMembers.map((member) => (
               <Reveal key={member.id} className="card card-hover relative">
-                {member.id === abdurahim.id && (
+                {member.founder && (
                   <span className="badge badge-primary absolute top-0 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">Founder</span>
                 )}
                 <div className="card-body items-center text-center">
@@ -121,10 +116,10 @@ function Home() {
                       <img
                         src={member.avatar}
                         alt={member.name}
-                        className={`w-full h-full object-cover ${member.id === odiljon.id ? "odiljon-avatar-photo" : ""}`}
+                        className={`w-full h-full object-cover ${member.avatarClass || ''}`}
                         onError={(e) => {
                           e.target.onerror = null
-                          if (member.id === 'begzod') e.target.src = '/portfolio_rasm.jpg'
+                          e.target.src = '/portfolio_rasm.jpg'
                         }}
                       />
                     </div>
