@@ -41,11 +41,6 @@ function Team() {
                 )}
                 <h2 className="card-title text-xl">{member.name}</h2>
                 <p className="text-primary font-medium">{member.role}</p>
-                <div className="flex flex-wrap justify-center gap-2 mt-3">
-                  {member.techs.map((tech) => (
-                    <span key={tech} className="badge badge-primary badge-outline badge-sm">{tech}</span>
-                  ))}
-                </div>
                 <div className="card-actions mt-4">
                   <Link to={`/profil/${member.id}`} className="btn btn-primary btn-sm btn-outline">
                     {t('team.viewProfile')} <ArrowRight size={16} />

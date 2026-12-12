@@ -130,11 +130,6 @@ function Home() {
                   )}
                   <h3 className="card-title text-xl">{member.name}</h3>
                   <p className="text-primary font-medium">{member.role}</p>
-                  <div className="flex flex-wrap justify-center gap-2 mt-3">
-                    {member.techs.map((tech) => (
-                      <span key={tech} className="badge badge-primary badge-outline badge-sm">{tech}</span>
-                    ))}
-                  </div>
                   <Link to={`/profil/${member.id}`} className="btn btn-outline btn-primary btn-sm mt-4">
                     {t('team.viewProfile')} <ArrowRight size={16} aria-hidden="true" />
                   </Link>
